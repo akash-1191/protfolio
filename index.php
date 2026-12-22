@@ -65,6 +65,10 @@ loder animaton css
     .blur:nth-child(6) {
       animation-delay: 1.8s;
     }
+
+    .blur:nth-child(7) {
+      animation-delay: 2.2s;
+    }
   </style>
 </head>
 
@@ -82,6 +86,7 @@ loder animaton css
     <span class=" blur mx-2">L</span>
     <span class="blur mx-2">O</span>
     <span class="blur mx-2">A</span>
+    <span class="blur mx-2">D</span>
     <span class="blur mx-2">I</span>
     <span class="blur mx-2">N</span>
     <span class="blur mx-2">G</span>
