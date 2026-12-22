@@ -3,225 +3,150 @@
 
 <head>
   <meta charset="utf-8">
-  <title> AM | Portfolio</title>
+  <title>AM | Akash Maurya — .NET &amp; Angular Full Stack Developer</title>
   <link rel="icon" href="./image/Amtab_logo.jpeg">
-  <meta name="description" content="particles.js is a lightweight JavaScript library for creating particles.">
-  <meta name="author" content="Vincent Garreau" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" media="screen" href="./css/demo.css">
-  <link rel="stylesheet" href="./css/style.css">
+  <meta name="description" content="Akash R. Maurya — Full Stack Developer specializing in .NET Core, C#, Angular, TypeScript, REST APIs, and MySQL/SQL Server from Surat, Gujarat.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070e">
+
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons & Tailwind -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
-<!-- ============================
-loder animaton css
-============================ -->
-  <style>
-    @keyframes blur {
-      0% {
-        filter: blur(0);
-      }
 
-      25% {
-        filter: blur(1px);
-      }
-
-      50% {
-        filter: blur(5px);
-      }
-
-      75% {
-        filter: blur(1px);
-      }
-
-      100% {
-        filter: blur(0);
-      }
-    }
-
-    .blur {
-      animation: blur 4s infinite;
-    }
-
-    .blur:nth-child(1) {
-      animation-delay: 0s;
-    }
-
-    .blur:nth-child(2) {
-      animation-delay: 0.4s;
-    }
-
-    .blur:nth-child(3) {
-      animation-delay: 0.8s;
-    }
-
-    .blur:nth-child(4) {
-      animation-delay: 1s;
-    }
-
-    .blur:nth-child(5) {
-      animation-delay: 1.4s;
-    }
-
-    .blur:nth-child(6) {
-      animation-delay: 1.8s;
-    }
-
-    .blur:nth-child(7) {
-      animation-delay: 2.2s;
-    }
-  </style>
+  <!-- Custom 3D Glassmorphic Styles -->
+  <link rel="stylesheet" href="./css/demo.css">
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 
-<body class="overflow-x-hidden">
+<body class="bg-[#05070e] text-slate-100 overflow-x-hidden">
 
-  <!-- =============================== -->
-  <!-- code for the loding page animation -->
-  <!-- =================================== -->
-  <!-- <div id="preloader" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-20 transition duration-1000 ease-in-out transform translate-y-0 opacity-100">
-    <img src="./image/loadingpagenew.gif" alt="Photography GIF" class="w-full h-full rounded-lg">
-</div> -->
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-
-  <div id="preloader" class="fixed inset-0 text-white flex items-center justify-center bg-black z-20 transition duration-1000 ease-in-out transform translate-y-0 opacity-100 md:text-[35px] text-2xl tracking-[1.5em]">
-    <span class=" blur mx-2">L</span>
-    <span class="blur mx-2">O</span>
-    <span class="blur mx-2">A</span>
-    <span class="blur mx-2">D</span>
-    <span class="blur mx-2">I</span>
-    <span class="blur mx-2">N</span>
-    <span class="blur mx-2">G</span>
+  <!-- Fixed Ambient 3D Grid + Glow Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
 
+  <!-- Sleek Preloader -->
+  <div id="preloader" class="fixed inset-0 z-[70] flex flex-col items-center justify-center gap-5 px-4" aria-label="Loading">
+    <div class="font-display text-white text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.35em] sm:tracking-[0.55em]">
+      <span class="loader-letter" style="animation-delay:0s">L</span>
+      <span class="loader-letter" style="animation-delay:0.1s">O</span>
+      <span class="loader-letter" style="animation-delay:0.2s">A</span>
+      <span class="loader-letter" style="animation-delay:0.3s">D</span>
+      <span class="loader-letter" style="animation-delay:0.4s">I</span>
+      <span class="loader-letter" style="animation-delay:0.5s">N</span>
+      <span class="loader-letter" style="animation-delay:0.6s">G</span>
+    </div>
+    <div class="w-36 h-1 rounded-full bg-slate-800 overflow-hidden">
+      <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500 animate-pulse"></div>
+    </div>
+  </div>
 
-
-  <!-- =============================== -->
-  <!-- End code for the loding page animation -->
-  <!-- =================================== -->
-  <nav class="bg-[#1f1f1f] sticky top-0 z-10">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-      <a href="#home" class="flex items-center space-x-3 rtl:space-x-reverse">
-        <span class="self-center text-3xl ml-10 font-bold whitespace-nowrap text-white">
-          <img src="./image/AM_logo.png" class="w-20 h-12 object-cover" alt="logo">
-        </span>
+  <!-- Sticky Glassmorphic Navbar -->
+  <header id="site-navbar" class="fixed top-0 inset-x-0 z-50 bg-slate-950/55 backdrop-blur-xl border-b border-slate-800/50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <img src="./image/AM_logo.png" class="h-10 w-auto object-contain rounded-md transition-transform duration-300 group-hover:scale-105" alt="AM Logo">
+        <span class="font-display font-bold text-lg tracking-tight text-white hidden sm:inline">Akash <span class="text-gradient">Maurya</span></span>
       </a>
-      <button id="menu-toggle" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-solid-bg" aria-expanded="false">
-        <span class="sr-only">Open main menu</span>
-        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15" />
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7" aria-label="Main navigation">
+        <a href="#home" data-section="home" class="nav-link active text-sm">Home</a>
+        <a href="#about" data-section="about" class="nav-link text-sm">About</a>
+        <a href="#skills" data-section="skills" class="nav-link text-sm">Skills</a>
+        <a href="#ressume" data-section="ressume" class="nav-link text-sm">Resume</a>
+        <a href="#projects" data-section="projects" class="nav-link text-sm">Projects</a>
+        <a href="#certificate" data-section="certificate" class="nav-link text-sm">Certificates</a>
+        <a href="#contact" data-section="contact" class="nav-link text-sm">Contact</a>
+        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" class="btn-3d-primary !py-2 !px-4 text-sm !rounded-xl">
+          <i class="fa-brands fa-github"></i>
+          <span>GitHub</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-toggle" type="button" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-700/70 bg-slate-900/70 text-slate-100 hover:border-cyan-400/60 hover:text-cyan-300 transition" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
-      <div class="hidden w-full md:block md:w-auto" id="navbar-solid-bg">
-        <ul class="flex flex-col font-medium rounded-lg md:flex-row md:space-x-5 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent md:dark:bg-transparent">
-          <li>
-            <a href="#home" class="block mt-2 py-2 px-3 md:p-0 text-white text-xl" aria-current="page">Home</a>
-          </li>
-          <li>
-            <a href="#about" class="block mt-2 py-2 px-3 md:p-0 text-white text-xl">About</a>
-          </li>
-          <li>
-            <a href="#skills" class="block mt-2 py-2 px-3 md:p-0 text-white text-xl">Skills</a>
-          </li>
-          <li>
-            <a href="#ressume" class="block mt-2 py-2 px-3 md:p-0 text-white text-xl">Resume</a>
-          </li>
-          <li>
-            <a href="#projects" class="block mt-2 py-2 px-3 md:p-0 text-white text-xl">Projects</a>
-          </li>
-          <li>
-            <a href="#certificate" class="block mt-2 py-2 px-3 md:p-0 text-white text-xl">Certificate</a>
-          </li>
-          <li>
-            <a href="https://github.com/akash-1191" target="_blank" class="px-3 md:p-0 text-white text-lg">
-              <button class="btn-grad border flex justify-center border-red-500 p-2 -mt-1 rounded-md bg-red-500 hover:bg-red-600">
-                <svg width="20" height="20" class="mr-2" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet">
-                  <path d="M251.172 116.594L139.4 4.828c-6.433-6.437-16.873-6.437-23.314 0l-23.21 23.21 29.443 29.443c6.842-2.312 14.688-.761 20.142 4.693 5.48 5.489 7.02 13.402 4.652 20.266l28.375 28.376c6.865-2.365 14.786-.835 20.269 4.657 7.663 7.66 7.663 20.075 0 27.74-7.665 7.666-20.08 7.666-27.749 0-5.764-5.77-7.188-14.235-4.27-21.336l-26.462-26.462-.003 69.637a19.82 19.82 0 0 1 5.188 3.71c7.663 7.66 7.663 20.076 0 27.747-7.665 7.662-20.086 7.662-27.74 0-7.663-7.671-7.663-20.086 0-27.746a19.654 19.654 0 0 1 6.421-4.281V94.196a19.378 19.378 0 0 1-6.421-4.281c-5.806-5.798-7.202-14.317-4.227-21.446L81.47 39.442l-76.64 76.635c-6.44 6.443-6.44 16.884 0 23.322l111.774 111.768c6.435 6.438 16.873 6.438 23.316 0l111.251-111.249c6.438-6.44 6.438-16.887 0-23.324" fill="#ffff" />
-                </svg>
-                GitHub
-              </button>
-            </a>
-          </li>
-        </ul>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-menu" class="hidden md:hidden px-4 pb-5 pt-2 bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800/70" aria-label="Mobile navigation">
+      <div class="flex flex-col gap-1">
+        <a href="#home" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Home</a>
+        <a href="#about" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">About</a>
+        <a href="#skills" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Skills</a>
+        <a href="#ressume" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Resume</a>
+        <a href="#projects" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Projects</a>
+        <a href="#certificate" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Certificates</a>
+        <a href="#contact" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Contact</a>
+        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" class="btn-3d-primary mt-2 w-full">
+          <i class="fa-brands fa-github"></i>
+          <span>Visit GitHub</span>
+        </a>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- Sections -->
-  <div id="home">
-    <div class="">
+  <!-- Main Content -->
+  <main>
+    <section id="home">
       <?php include_once "mainpage.php"; ?>
-    </div>
-  </div>
+    </section>
 
-  <section id="about">
-    <div class="container mx-auto text-center">
+    <section id="about" class="py-20 sm:py-28">
       <?php include_once "About.php"; ?>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills">
-    <div class="container mx-auto text-center">
+    <section id="skills" class="py-20 sm:py-24">
       <?php include_once "Skills.php"; ?>
-    </div>
-  </section>
+    </section>
 
-  <section id="ressume">
-    <div class="container mx-auto text-center">
+    <section id="ressume" class="py-20 sm:py-24">
       <?php include_once "ressume.php"; ?>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects">
-    <div class="container mx-auto text-center">
+    <section id="projects" class="py-20 sm:py-24">
       <?php include_once "project.php"; ?>
-    </div>
-  </section>
+    </section>
 
-  <section id="certificate">
-    <div class="container mx-auto text-center">
+    <section id="certificate" class="py-20 sm:py-24">
       <?php include_once "certificate.php"; ?>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact">
-    <div class="container mx-auto text-center">
+    <section id="contact" class="py-20 sm:py-28">
       <?php include_once "contat.php"; ?>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <?php include_once "footer.php"; ?>
 
-  <!-- scripts -->
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl btn-3d-primary !p-0 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
   <script src="particles.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/script.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const menuToggle = document.getElementById('menu-toggle');
-      const navbar = document.getElementById('navbar-solid-bg');
-      const links = document.querySelectorAll('nav a[href^="#"]');
-
-      menuToggle.addEventListener('click', function() {
-        navbar.classList.toggle('show');
-      });
-
-      for (const link of links) {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          const targetId = this.getAttribute('href').substring(1);
-          const targetElement = document.getElementById(targetId);
-
-          targetElement.scrollIntoView({
-            behavior: 'smooth'
-          });
-
-          // Close the menu after clicking a link
-          if (!navbar.classList.contains('hidden')) {
-            navbar.classList.add('hidden');
-          }
-        });
-      }
-    });
-  </script>
 </body>
 
 </html>

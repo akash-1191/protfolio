@@ -1,72 +1,119 @@
+<div id="particles-js" class="flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+      <!-- Left: Intro Text & CTAs -->
+      <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Available for Work &amp; Freelance
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-white">
+          Hi, I'm<br>
+          <span class="text-gradient">Akash Maurya</span>
+        </h1>
+
+        <p class="mt-5 font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-200 min-h-[2.4rem]">
+          I am a <span id="typed-role" class="text-cyan-300">Full Stack Developer</span><span class="type-caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="mt-5 text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          BCA graduate &amp; M.Sc. ICT scholar crafting scalable web applications with <span class="text-indigo-300 font-medium">.NET Core</span>, <span class="text-rose-300 font-medium">Angular</span>, TypeScript, REST APIs, and SQL/MySQL.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#contact" class="btn-3d-primary w-full sm:w-auto">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Hire / Contact Me</span>
+          </a>
+          <a href="#projects" class="btn-3d-secondary w-full sm:w-auto">
+            <i class="fa-solid fa-code"></i>
+            <span>View Projects</span>
+          </a>
+        </div>
+
+        <!-- Social Chips -->
+        <div class="mt-9 flex items-center justify-center lg:justify-start gap-3">
+          <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-chip">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/akash-maurya-319632256/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-chip">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://x.com/AkashMaury1191" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" class="social-chip">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="https://www.instagram.com/maurya_akash_1191/?next=%2F" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-chip">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: 3D Floating Hero Stage -->
+      <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+        <div class="hero-stage w-64 sm:w-80 lg:w-96 max-w-full">
+          <div class="hero-frame" data-tilt data-tilt-max="12">
+            <div class="hero-aura" aria-hidden="true"></div>
+            <div class="hero-ring hidden sm:block" aria-hidden="true"></div>
+
+            <div class="relative z-10 p-2 rounded-[1.75rem] bg-gradient-to-br from-cyan-400/30 via-indigo-500/20 to-purple-500/30 border border-white/15 backdrop-blur-xl shadow-2xl">
+              <img src="./image/frimage.gif" alt="Akash Maurya developer animation" class="w-full aspect-square object-cover rounded-[1.35rem]">
+            </div>
+
+            <!-- Floating 3D Depth Badges -->
+            <div class="hero-badge -top-4 -left-3 sm:-left-8 hidden sm:inline-flex">
+              <i class="fa-solid fa-layer-group text-cyan-400"></i>
+              <span>Full Stack Developer</span>
+            </div>
+            <div class="hero-badge -bottom-4 -right-2 sm:-right-6 hidden sm:inline-flex">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET Core" class="w-4 h-4">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="Angular" class="w-4 h-4">
+              <span>.NET &amp; Angular</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <script>
-  document.addEventListener('DOMContentLoaded', function(event) {
-    var prefixText = "I Am A ";
-    var dataText = ["Full stack Web Developer.", "", "PHP Developer.", "UI&UX Designer."];
+  document.addEventListener('DOMContentLoaded', function () {
+    var target = document.getElementById('typed-role');
+    if (!target) return;
 
-    function typeWriter(text, i, fnCallback) {
-      if (i < text.length) {
-        document.querySelector(".animationheading").innerHTML = prefixText + text.substring(0, i + 1) + '<span aria-hidden="true"></span>';
-        setTimeout(function() {
-          typeWriter(text, i + 1, fnCallback);
-        }, 100);
-      } else if (typeof fnCallback == 'function') {
-        setTimeout(fnCallback, 700);
+    var roles = ['Full Stack Developer', '.NET Core Developer', 'Angular Developer', 'API & UI Builder'];
+    var roleIndex = 0;
+    var charIndex = roles[0].length;
+    var deleting = true;
+
+    function tick() {
+      var current = roles[roleIndex];
+      if (deleting) {
+        charIndex--;
+        target.textContent = current.substring(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(tick, 350);
+          return;
+        }
+        setTimeout(tick, 45);
+      } else {
+        charIndex++;
+        target.textContent = current.substring(0, charIndex);
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(tick, 1700);
+          return;
+        }
+        setTimeout(tick, 85);
       }
     }
 
-    function StartTextAnimation(i) {
-      if (i >= dataText.length) {
-        i = 0;
-      }
-      typeWriter(dataText[i], 0, function() {
-        StartTextAnimation(i + 1);
-      });
-    }
-
-    StartTextAnimation(0);
+    setTimeout(tick, 1800);
   });
 </script>
-<style>
-  .animation {
-    border-right: .05em solid;
-    animation: caret 1s steps(1) infinite;
-  }
-
-  @keyframes caret {
-    50% {
-      border-color: transparent;
-    }
-  }        
-</style>
-
-<!-- particles.js container -->
-<section id="particles-js" class="min-h-screen ">
-    <div class="absolute flex flex-wrap justify-center items-center w-full p-4 space-y-10 md:space-y-0 md:space-x-10 pt-20">
-        <div class="w-full md:w-1/2 text-start">
-            <div class="text-white text-3xl md:text-5xl font-bold py-3">Hi</div>
-            <div class="text-white text-3xl md:text-5xl font-bold py-3">I'm <span class="text-transparent bg-gradient-to-r from-blue-600 to-red-600 bg-clip-text hover:from-red-600 hover:to-blue-600 transition duration-500">Akash Maurya</span></div>
-            <div class="text-white text-3xl md:text-4xl font-bold py-3 pt-5capitalize">
-                <p class="animationheading">I am a <span class="animation"> web developer</span> </p>
-            </div>
-            <div class="flex flex-wrap items-center mt-4 md:mt-10 text-white text-3xl">
-                <a href="#contact">
-                    <button class="btn-grad text-2xl w-52 text-white py-2 border border-red-500 capitalize rounded-xl mr-5 bg-red-600 hover:bg-red-800 transition-all">
-                        Contact
-                    </button>
-                </a>
-                <a href="https://github.com/akash-1191" target="_blank"><i class="fa-brands ml-20 fa-github p-4 hover:text-rose-500 hover:scale-125" style="transition: all 0.5s ease 0s;"></i></a>
-                <a href="https://www.linkedin.com/in/akash-maurya-319632256/" target="_blank"><i class="fa-brands fa-linkedin p-4 hover:text-rose-500 hover:scale-125" style="transition: all 0.5s ease 0s;"></i></a>
-                <a href="https://x.com/AkashMaury1191" target="_blank"><i class="fa-brands fa-twitter p-4 hover:text-rose-500 hover:scale-125" style="transition: all 0.5s ease 0s;"></i></a>
-                <a href="https://www.instagram.com/maurya_akash_1191/?next=%2F" target="_blank"><i class="fa-brands fa-instagram p-4 hover:text-rose-500 hover:scale-125" style="transition: all 0.5s ease 0s;"></i></a>
-            </div>
-        </div>
-        <div class="md:w-1/3 w-full md:max-w-[90rem]">
-                <img src="./image/frimage.gif" alt="Image not supported" class="md:mt-8 w-full h-auto rounded-3xl rotate-6 transition-transform hover:rotate-0 lg:w-96 lg:h-96">
-            </div>
-    </div>
-</section>
-
-
-
-
-
