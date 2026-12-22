@@ -48,7 +48,7 @@
 
 <!-- Lightbox Modal -->
 <div id="certModal" class="hidden fixed inset-0 z-[80] bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" onclick="if(event.target === this) closeCertModal()">
-  <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl">
+  <div class="cert-modal-panel relative max-w-4xl w-full bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl">
     <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
       <h3 id="certModalTitle" class="font-display text-base sm:text-lg font-semibold text-white truncate">Certificate</h3>
       <div class="flex items-center gap-2">

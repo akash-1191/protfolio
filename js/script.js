@@ -1,17 +1,30 @@
 /* =============================================================================
-   AM | Portfolio — Interactive 3D Tilt, Scroll Progress, Navigation & Reveal
+   AM | Portfolio — Pro Motion System (60fps, GPU-composited, A11y-safe)
+   Features: Preloader cascade, smooth eased scroll, scroll parallax,
+   3D tilt + glare, magnetic buttons, cursor spotlight, staggered 3D reveals,
+   stat counters, and scroll-spy navigation.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', function () {
-  // 1. Preloader dismiss (fast, never blocks scroll if JS runs late)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 1. Preloader dismiss + orchestrated Hero entrance trigger
   const preloader = document.getElementById('preloader');
+  function revealHero() {
+    document.body.classList.add('page-ready');
+  }
+
   if (preloader) {
     setTimeout(function () {
       preloader.classList.add('loaded');
+      revealHero();
       setTimeout(function () {
         preloader.style.display = 'none';
-      }, 750);
-    }, 850);
+      }, 720);
+    }, 820);
+  } else {
+    revealHero();
   }
 
   // 2. Mobile Navigation Drawer
@@ -51,16 +64,33 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 3. Scroll Progress Bar + Navbar backdrop + Back-to-Top + Active Scroll-Spy
+  // 3. Scroll Progress, Navbar Glass, Back-to-Top, Scroll-Spy & Subtle Parallax
   const progressBar = document.getElementById('scroll-progress');
   const navbar = document.getElementById('site-navbar');
   const backToTop = document.getElementById('back-to-top');
+  const scrollIndicator = document.getElementById('scroll-indicator');
+  const heroStage = document.querySelector('.hero-stage');
+  const ambientGrid = document.querySelector('.ambient-grid');
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+  let parallaxTicking = false;
+  function applyParallax(scrollY) {
+    if (prefersReduced) return;
+    if (heroStage && scrollY < 900) {
+      heroStage.style.transform = 'translate3d(0,' + (scrollY * 0.08).toFixed(1) + 'px,0)';
+    }
+    if (ambientGrid) {
+      const shift = Math.min(180, scrollY * 0.05);
+      ambientGrid.style.transform =
+        'perspective(700px) rotateX(60deg) translate3d(0,' + shift.toFixed(1) + 'px,0)';
+    }
+  }
 
   function onScroll() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
     if (progressBar) {
       const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
       progressBar.style.width = pct + '%';
@@ -83,27 +113,39 @@ document.addEventListener('DOMContentLoaded', function () {
         backToTop.classList.remove('opacity-100', 'translate-y-0');
       }
     }
+    if (scrollIndicator) {
+      scrollIndicator.style.opacity = scrollTop > 120 ? '0' : '1';
+      scrollIndicator.style.pointerEvents = scrollTop > 120 ? 'none' : 'auto';
+    }
 
     let currentId = 'home';
     sections.forEach(function (sec) {
       const rect = sec.getBoundingClientRect();
-      if (rect.top <= 160) {
+      if (rect.top <= 170) {
         currentId = sec.id;
       }
     });
+    // Guarantee the final section (Contact) highlights when scrolled to the bottom
+    if (sections.length > 0 && window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40) {
+      currentId = sections[sections.length - 1].id;
+    }
     navLinks.forEach(function (link) {
-      if (link.getAttribute('data-section') === currentId) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+      link.classList.toggle('active', link.getAttribute('data-section') === currentId);
     });
+
+    if (!parallaxTicking) {
+      parallaxTicking = true;
+      requestAnimationFrame(function () {
+        applyParallax(scrollTop);
+        parallaxTicking = false;
+      });
+    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Custom silky-smooth eased scroll helper (cancels if user scrolls manually)
+  // 4. Custom Silky-Smooth Eased Scroll (Back-to-Top & Anchor Links)
   let scrollAnimId = null;
 
   function cancelSmoothScroll() {
@@ -115,13 +157,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function smoothScrollTo(targetY, duration) {
+    if (prefersReduced) {
+      window.scrollTo(0, targetY);
+      return;
+    }
     cancelSmoothScroll();
     const startY = window.scrollY;
     const distance = targetY - startY;
     if (Math.abs(distance) < 2) return;
 
     const startTime = performance.now();
-    // Temporarily disable native CSS smooth scrolling so rAF stays buttery smooth
     document.documentElement.style.scrollBehavior = 'auto';
 
     function easeInOutCubic(t) {
@@ -151,8 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (backToTop) {
     backToTop.addEventListener('click', function () {
       const distance = window.scrollY;
-      // Gentle cinematic glide scaled by scroll depth (1.0s to 1.6s)
-      const duration = Math.min(1600, Math.max(1000, distance * 0.45));
+      const duration = Math.min(1650, Math.max(1050, distance * 0.45));
       backToTop.classList.add('scale-95');
       setTimeout(function () {
         backToTop.classList.remove('scale-95');
@@ -161,7 +205,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Smooth eased scrolling for all navbar & CTA anchor links
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener('click', function (e) {
       const href = anchor.getAttribute('href');
@@ -169,15 +212,49 @@ document.addEventListener('DOMContentLoaded', function () {
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
-      const navOffset = 78;
-      const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
+
+      // Use exact live navbar height so the section header never hides under it
+      const navOffset = navbar ? navbar.offsetHeight : 80;
+      const targetY =
+        href === '#home'
+          ? 0
+          : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - navOffset));
+
+      // Immediately update active highlight on desktop nav
+      const targetId = href.slice(1);
+      navLinks.forEach(function (link) {
+        link.classList.toggle('active', link.getAttribute('data-section') === targetId);
+      });
+
       smoothScrollTo(targetY, 950);
     });
   });
 
-  // 4. Scroll Reveal via IntersectionObserver
+  // Handle direct visits with a URL hash (e.g. /#projects) after layout settles
+  if (window.location.hash && window.location.hash.length > 1) {
+    const hashTarget = document.querySelector(window.location.hash);
+    if (hashTarget) {
+      setTimeout(function () {
+        const navOffset = navbar ? navbar.offsetHeight : 80;
+        const targetY = Math.max(0, Math.round(hashTarget.getBoundingClientRect().top + window.scrollY - navOffset));
+        window.scrollTo(0, targetY);
+      }, 900);
+    }
+  }
+
+  // 5. Staggered 3D Scroll Reveal + Auto-Index Grid Children
+  document.querySelectorAll('.reveal').forEach(function (container) {
+    const items = container.querySelectorAll('.skill-card, article.glass-card, button.glass-card');
+    if (items.length > 0) {
+      items.forEach(function (item, idx) {
+        item.classList.add('reveal-item');
+        item.style.setProperty('--stagger-delay', Math.min(idx * 65, 520) + 'ms');
+      });
+    }
+  });
+
   const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !prefersReduced) {
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -187,23 +264,102 @@ document.addEventListener('DOMContentLoaded', function () {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      // Low threshold ensures tall stacked grids on mobile phones NEVER stay stuck hidden
+      { threshold: 0.04, rootMargin: '0px 0px -10px 0px' }
     );
     reveals.forEach(function (el) {
       observer.observe(el);
     });
+    // Safety net: reveal any element already near or above the viewport on load/resize
+    setTimeout(function () {
+      reveals.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.15) {
+          el.classList.add('is-visible');
+        }
+      });
+    }, 950);
   } else {
     reveals.forEach(function (el) {
       el.classList.add('is-visible');
     });
   }
 
-  // 5. Lightweight 3D Pointer Tilt + Specular Glare (desktop / fine pointer only)
-  const canTilt =
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 6. Animated Stat Counters (data-count-to)
+  const counters = document.querySelectorAll('[data-count-to]');
+  if (counters.length > 0 && 'IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const endVal = parseInt(el.getAttribute('data-count-to'), 10) || 0;
+          const suffix = el.getAttribute('data-suffix') || '';
+          const duration = 1100;
+          const startTime = performance.now();
 
-  if (canTilt) {
+          function update(now) {
+            const p = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(endVal * eased) + suffix;
+            if (p < 1) {
+              requestAnimationFrame(update);
+            } else {
+              el.textContent = endVal + suffix;
+            }
+          }
+          requestAnimationFrame(update);
+          counterObserver.unobserve(el);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    counters.forEach(function (c) {
+      counterObserver.observe(c);
+    });
+  }
+
+  // 7. Desktop-Only Premium Effects: Cursor Spotlight, 3D Tilt & Magnetic Buttons
+  if (isFinePointer && !prefersReduced) {
+    // 7a. Smooth lagging cursor glow spotlight
+    const glow = document.createElement('div');
+    glow.id = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let glowX = mouseX;
+    let glowY = mouseY;
+    let glowActive = false;
+
+    document.addEventListener(
+      'mousemove',
+      function (e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!glowActive) {
+          glowActive = true;
+          glow.style.opacity = '1';
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', function () {
+      glowActive = false;
+      glow.style.opacity = '0';
+    });
+
+    function animateGlow() {
+      glowX += (mouseX - glowX) * 0.1;
+      glowY += (mouseY - glowY) * 0.1;
+      glow.style.transform = 'translate3d(' + (glowX - 260).toFixed(1) + 'px,' + (glowY - 260).toFixed(1) + 'px,0)';
+      requestAnimationFrame(animateGlow);
+    }
+    requestAnimationFrame(animateGlow);
+
+    // 7b. 3D Pointer Tilt + Specular Glare
     document.querySelectorAll('[data-tilt]').forEach(function (card) {
       const maxTilt = parseFloat(card.getAttribute('data-tilt-max') || '10');
       const glare = document.createElement('div');
@@ -224,18 +380,31 @@ document.addEventListener('DOMContentLoaded', function () {
           rotateX.toFixed(2) +
           'deg) rotateY(' +
           rotateY.toFixed(2) +
-          'deg) translateZ(6px)';
+          'deg) translateZ(8px)';
 
         glare.style.background =
           'radial-gradient(circle at ' +
           (px * 100).toFixed(1) +
           '% ' +
           (py * 100).toFixed(1) +
-          '%, rgba(34, 211, 238, 0.16), transparent 55%)';
+          '%, rgba(34, 211, 238, 0.2), transparent 55%)';
       });
 
       card.addEventListener('mouseleave', function () {
         card.style.transform = '';
+      });
+    });
+
+    // 7c. Magnetic pull effect on primary buttons & social chips
+    document.querySelectorAll('.btn-3d-primary, .social-chip').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = '';
       });
     });
   }

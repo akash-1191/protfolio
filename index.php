@@ -58,19 +58,19 @@
       <!-- Brand -->
       <a href="#home" class="flex items-center gap-3 group">
         <img src="./image/AM_logo.png" class="h-10 w-auto object-contain rounded-md transition-transform duration-300 group-hover:scale-105" alt="AM Logo">
-        <span class="font-display font-bold text-lg tracking-tight text-white hidden sm:inline">Akash <span class="text-gradient">Maurya</span></span>
+        <span class="font-display font-bold text-lg lg:text-xl tracking-tight text-white hidden sm:inline">Akash <span class="text-gradient">Maurya</span></span>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-7" aria-label="Main navigation">
-        <a href="#home" data-section="home" class="nav-link active text-sm">Home</a>
-        <a href="#about" data-section="about" class="nav-link text-sm">About</a>
-        <a href="#skills" data-section="skills" class="nav-link text-sm">Skills</a>
-        <a href="#ressume" data-section="ressume" class="nav-link text-sm">Resume</a>
-        <a href="#projects" data-section="projects" class="nav-link text-sm">Projects</a>
-        <a href="#certificate" data-section="certificate" class="nav-link text-sm">Certificates</a>
-        <a href="#contact" data-section="contact" class="nav-link text-sm">Contact</a>
-        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" class="btn-3d-primary !py-2 !px-4 text-sm !rounded-xl">
+      <nav class="hidden md:flex items-center md:gap-5 lg:gap-7" aria-label="Main navigation">
+        <a href="#home" data-section="home" class="nav-link active md:text-sm lg:text-[15.5px]">Home</a>
+        <a href="#about" data-section="about" class="nav-link md:text-sm lg:text-[15.5px]">About</a>
+        <a href="#skills" data-section="skills" class="nav-link md:text-sm lg:text-[15.5px]">Skills</a>
+        <a href="#ressume" data-section="ressume" class="nav-link md:text-sm lg:text-[15.5px]">Resume</a>
+        <a href="#projects" data-section="projects" class="nav-link md:text-sm lg:text-[15.5px]">Projects</a>
+        <a href="#certificate" data-section="certificate" class="nav-link md:text-sm lg:text-[15.5px]">Certificates</a>
+        <a href="#contact" data-section="contact" class="nav-link md:text-sm lg:text-[15.5px]">Contact</a>
+        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" class="btn-3d-primary !py-2 !px-4 md:text-sm lg:text-[15px] font-semibold !rounded-xl">
           <i class="fa-brands fa-github"></i>
           <span>GitHub</span>
         </a>
@@ -90,14 +90,14 @@
     <!-- Mobile Navigation Drawer -->
     <nav id="mobile-menu" class="hidden md:hidden px-4 pb-5 pt-2 bg-slate-950/95 backdrop-blur-2xl border-t border-slate-800/70" aria-label="Mobile navigation">
       <div class="flex flex-col gap-1">
-        <a href="#home" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Home</a>
-        <a href="#about" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">About</a>
-        <a href="#skills" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Skills</a>
-        <a href="#ressume" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Resume</a>
-        <a href="#projects" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Projects</a>
-        <a href="#certificate" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Certificates</a>
-        <a href="#contact" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Contact</a>
-        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" class="btn-3d-primary mt-2 w-full">
+        <a href="#home" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Home</a>
+        <a href="#about" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">About</a>
+        <a href="#skills" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Skills</a>
+        <a href="#ressume" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Resume</a>
+        <a href="#projects" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Projects</a>
+        <a href="#certificate" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Certificates</a>
+        <a href="#contact" class="px-4 py-3.5 text-base rounded-xl text-slate-200 hover:bg-slate-800/70 hover:text-cyan-300 font-medium transition">Contact</a>
+        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" class="btn-3d-primary mt-2 w-full text-base">
           <i class="fa-brands fa-github"></i>
           <span>Visit GitHub</span>
         </a>
@@ -107,7 +107,7 @@
 
   <!-- Main Content -->
   <main>
-    <section id="home">
+    <section id="home" class="overflow-x-clip">
       <?php include_once "mainpage.php"; ?>
     </section>
 
@@ -139,7 +139,7 @@
   <?php include_once "footer.php"; ?>
 
   <!-- Floating Back-to-Top Button -->
-  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl btn-3d-primary !p-0 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 w-12 h-12 rounded-2xl btn-3d-primary !p-0 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 

@@ -32,18 +32,18 @@
         </p>
 
         <!-- Quick Highlights -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3">
-          <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-3 sm:p-4 text-center">
-            <div class="font-display text-lg sm:text-2xl font-bold text-gradient">M.Sc. ICT</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Pursuing</div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-3">
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-2.5 sm:p-4 text-center">
+            <div class="font-display text-sm sm:text-2xl font-bold text-gradient leading-tight">M.Sc. ICT</div>
+            <div class="text-[11px] sm:text-sm text-slate-400 mt-1">Pursuing</div>
           </div>
-          <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-3 sm:p-4 text-center">
-            <div class="font-display text-lg sm:text-2xl font-bold text-gradient">2+</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Internships</div>
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-2.5 sm:p-4 text-center">
+            <div class="font-display text-base sm:text-2xl font-bold text-gradient leading-tight" data-count-to="2" data-suffix="+">2+</div>
+            <div class="text-[11px] sm:text-sm text-slate-400 mt-1">Internships</div>
           </div>
-          <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-3 sm:p-4 text-center">
-            <div class="font-display text-lg sm:text-2xl font-bold text-gradient">4+</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Key Projects</div>
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800/80 p-2.5 sm:p-4 text-center">
+            <div class="font-display text-base sm:text-2xl font-bold text-gradient leading-tight" data-count-to="4" data-suffix="+">4+</div>
+            <div class="text-[11px] sm:text-sm text-slate-400 mt-1">Key Projects</div>
           </div>
         </div>
       </div>
