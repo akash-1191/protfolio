@@ -1,20 +1,36 @@
-<footer class="bg-black body-font">
-    <div class="container px-5 py-5 text-center mx-auto grid md:grid-cols-3 sm:grid-cols-1  sm:text-center ">
-        <div class="flex justify-center items-center">
-            <p class="ml-3 text-xl  text-white font-bold capitalize">Designed and Developed by Akash Maurya</p>
-        </div>
-        <div class="ml-10">
-            <p class="text-lg text-white font-semibold sm:ml-4 sm:pl-4 sm:border-l-2 sm:py-2 sm:mt-0 mt-4">
-                Copyrite &copy; 2024 [ AM ]
-            </p>
-        </div>
-        <div class="text-white text-2xl ">
-            <a href="https://github.com/akash-1191" target="_blank"><i class="fa-brands fa-github p-4 hover:text-rose-500 hover:scale-125  " style="transition: all 0.5s ease 0s;"></i></a>
-            <a href="https://www.linkedin.com/in/akash-maurya-319632256/" target="_blank"><i class="fa-brands fa-linkedin p-4 hover:text-rose-500 hover:scale-125 " style="transition: all 0.5s ease 0s;"></i></a>
-            <a href="https://x.com/AkashMaury1191" target="_blank"><i class="fa-brands fa-twitter p-4 hover:text-rose-500 hover:scale-125 " style="transition: all 0.5s ease 0s;"></i></a>
-            <a href="https://www.instagram.com/maurya_akash_1191/?next=%2F" target="_blank"><i class="fa-brands fa-instagram p-4 hover:text-rose-500 hover:scale-125 " style="transition: all 0.5s ease 0s;"></i></a>
-        </div>
-        <div>
-        </div>
+<footer class="relative border-t border-slate-800/70 bg-slate-950/75 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+
+      <!-- Brand -->
+      <div>
+        <p class="font-display text-lg font-bold text-white">
+          Designed &amp; Developed by <span class="text-gradient">Akash Maurya</span>
+        </p>
+        <p class="text-sm text-slate-400 mt-1">Surat, Gujarat, India</p>
+      </div>
+
+      <!-- Copyright -->
+      <p class="text-sm text-slate-400 font-medium">
+        Copyright &copy; <?php echo date('Y'); ?> [ <span class="text-cyan-300 font-semibold">AM</span> ] &middot; All Rights Reserved
+      </p>
+
+      <!-- Social Links -->
+      <div class="flex items-center justify-center gap-3">
+        <a href="https://github.com/akash-1191" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-chip !w-10 !h-10 !text-base">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/akash-maurya-319632256/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-chip !w-10 !h-10 !text-base">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://x.com/AkashMaury1191" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" class="social-chip !w-10 !h-10 !text-base">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com/maurya_akash_1191/?next=%2F" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-chip !w-10 !h-10 !text-base">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+      </div>
+
     </div>
+  </div>
 </footer>
