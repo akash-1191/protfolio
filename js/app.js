@@ -1,13 +1,13 @@
-// Refined lightweight particles.js configuration (3D cyber-mesh look)
+// Refined lightweight particles.js configuration (desktop & mobile parity!)
 (function () {
   var isMobile = window.innerWidth < 768;
   particlesJS('particles-js', {
     particles: {
       number: {
-        value: isMobile ? 32 : 58,
+        value: isMobile ? 44 : 58,
         density: {
           enable: true,
-          value_area: 900
+          value_area: 850
         }
       },
       color: {
@@ -17,7 +17,7 @@
         type: 'circle'
       },
       opacity: {
-        value: 0.45,
+        value: 0.48,
         random: true
       },
       size: {
@@ -26,14 +26,14 @@
       },
       line_linked: {
         enable: true,
-        distance: isMobile ? 120 : 155,
+        distance: isMobile ? 130 : 155,
         color: '#6366f1',
-        opacity: 0.24,
+        opacity: 0.26,
         width: 1
       },
       move: {
         enable: true,
-        speed: isMobile ? 1.4 : 2.2,
+        speed: isMobile ? 1.9 : 2.2,
         direction: 'none',
         random: true,
         straight: false,
@@ -49,7 +49,8 @@
           mode: 'grab'
         },
         onclick: {
-          enable: false
+          enable: true,
+          mode: 'push'
         },
         resize: true
       },
@@ -59,6 +60,9 @@
           line_linked: {
             opacity: 0.45
           }
+        },
+        push: {
+          particles_nb: 2
         }
       }
     },

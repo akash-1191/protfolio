@@ -62,29 +62,16 @@
               <img src="./image/frimage.gif" alt="Akash Maurya developer animation" class="w-full aspect-square object-cover rounded-[1.35rem]">
             </div>
 
-            <!-- Floating 3D Depth Badges (Desktop/Tablet) -->
-            <div class="hero-badge -top-4 -left-3 sm:-left-8 hidden sm:inline-flex">
+            <!-- Floating 3D Depth Badges (Same floating style on mobile & desktop!) -->
+            <div class="hero-badge -top-3 -left-2 sm:-top-4 sm:-left-8 !text-[11px] sm:!text-[13px] !px-2.5 sm:!px-3.5 !py-1.5 sm:!py-2">
               <i class="fa-solid fa-layer-group text-cyan-400"></i>
               <span>Full Stack Developer</span>
             </div>
-            <div class="hero-badge hero-badge-alt -bottom-4 -right-2 sm:-right-6 hidden sm:inline-flex">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET Core" class="w-4 h-4">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="Angular" class="w-4 h-4">
+            <div class="hero-badge hero-badge-alt -bottom-3 -right-2 sm:-bottom-4 sm:-right-6 !text-[11px] sm:!text-[13px] !px-2.5 sm:!px-3.5 !py-1.5 sm:!py-2">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET Core" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="Angular" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
               <span>.NET &amp; Angular</span>
             </div>
-          </div>
-
-          <!-- Compact Role Badges for Mobile View (< 640px) -->
-          <div class="flex sm:hidden items-center justify-center flex-wrap gap-2 mt-6">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-slate-900/90 border border-cyan-400/35 backdrop-blur-md">
-              <i class="fa-solid fa-layer-group text-cyan-400"></i>
-              Full Stack Developer
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-slate-900/90 border border-indigo-400/35 backdrop-blur-md">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt=".NET Core" class="w-3.5 h-3.5">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" alt="Angular" class="w-3.5 h-3.5">
-              .NET &amp; Angular
-            </span>
           </div>
         </div>
       </div>
@@ -92,8 +79,8 @@
     </div>
   </div>
 
-  <!-- Subtle Scroll Down Mouse Indicator (desktop) -->
-  <a id="scroll-indicator" href="#about" aria-label="Scroll to About section" class="hidden lg:inline-flex scroll-indicator absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hero-enter" style="--hero-delay: 780ms">
+  <!-- Subtle Scroll Down Mouse Indicator (visible on both mobile & desktop!) -->
+  <a id="scroll-indicator" href="#about" aria-label="Scroll to About section" class="inline-flex scroll-indicator absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 hero-enter" style="--hero-delay: 780ms">
     <div class="mouse-shell"><span class="mouse-wheel"></span></div>
     <span>Scroll</span>
   </a>

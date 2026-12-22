@@ -749,23 +749,150 @@ body.page-ready .hero-enter {
   }
 }
 
-/* Mobile touch 3D press feedback (keeps phone UI feeling alive & tactile) */
+/* ==========================================================================
+   Unique Animated Thank-You Modal (Contact Form Success)
+   ========================================================================== */
+.thankyou-panel {
+  animation: thankyouPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes thankyouPop {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) scale(0.75) translateY(28px) rotateX(14deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) scale(1) translateY(0) rotateX(0deg);
+  }
+}
+
+.ty-check-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: strokeDraw 0.65s cubic-bezier(0.65, 0, 0.45, 1) 0.1s forwards;
+}
+
+.ty-check-mark {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: strokeDraw 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.55s forwards;
+}
+
+@keyframes strokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ty-ring-pulse {
+  animation: tyPulse 1.8s ease-out infinite;
+}
+
+@keyframes tyPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.ty-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  animation: confettiBurst 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--c-delay, 0.15s) forwards;
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--cx)), calc(-50% + var(--cy))) rotate(var(--cr, 180deg)) scale(1);
+  }
+}
+
+.ty-progress-bar {
+  width: 100%;
+  transform-origin: left center;
+  animation: tyCountdown 5.5s linear forwards;
+}
+
+@keyframes tyCountdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Subtle error shake for invalid form feedback */
+.form-shake {
+  animation: errShake 0.35s ease;
+}
+
+@keyframes errShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+/* Mobile touch parity: full 3D lift, glowing borders, and tactile finger tilt */
 @media (hover: none) and (pointer: coarse) {
+  .glass-card {
+    border-color: rgba(34, 211, 238, 0.24);
+    box-shadow:
+      0 22px 46px -18px rgba(0, 0, 0, 0.88),
+      0 0 22px -10px rgba(34, 211, 238, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .glass-card::after {
+    opacity: 0.45;
+    animation: borderSpin 6s linear infinite;
+  }
+  .skill-card {
+    border-color: rgba(34, 211, 238, 0.26);
+    box-shadow:
+      0 18px 34px -16px rgba(0, 0, 0, 0.9),
+      0 0 18px -10px rgba(99, 102, 241, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .skill-card::before {
+    opacity: 0.55;
+    animation: borderSpin 5.5s linear infinite;
+  }
+  .glass-card:active::after,
+  .skill-card:active::before {
+    opacity: 1;
+  }
   .glass-card:active,
   .skill-card:active {
-    transform: perspective(900px) scale(0.97) rotateX(2deg);
-    border-color: rgba(34, 211, 238, 0.5);
+    transform: perspective(900px) scale(0.97) rotateX(3deg);
+    border-color: rgba(34, 211, 238, 0.58);
+    box-shadow:
+      0 24px 48px -14px rgba(0, 0, 0, 0.92),
+      0 0 28px -6px rgba(34, 211, 238, 0.42);
   }
   .btn-3d-primary:active,
   .btn-3d-secondary:active,
   .social-chip:active {
     transform: scale(0.95);
-  }
-  .reveal {
-    transform: perspective(800px) translateY(22px) rotateX(5deg);
-  }
-  .reveal-item {
-    transform: perspective(800px) translateY(18px) rotateX(6deg) scale(0.97);
   }
 }
 

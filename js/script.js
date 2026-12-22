@@ -190,13 +190,21 @@ document.addEventListener('DOMContentLoaded', function () {
     scrollAnimId = requestAnimationFrame(step);
   }
 
+  // Expose smooth scroll-to-top for Thank-You modal button
+  window.portfolioScrollToTop = function () {
+    const distance = window.scrollY;
+    const duration = Math.min(2800, Math.max(1800, distance * 0.72));
+    smoothScrollTo(0, duration);
+  };
+
   window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
   window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
 
   if (backToTop) {
     backToTop.addEventListener('click', function () {
       const distance = window.scrollY;
-      const duration = Math.min(1650, Math.max(1050, distance * 0.45));
+      // Extra slow, cinematic glide up to top (2.2s to 3.2s scaled by distance)
+      const duration = Math.min(3200, Math.max(2200, distance * 0.78));
       backToTop.classList.add('scale-95');
       setTimeout(function () {
         backToTop.classList.remove('scale-95');
@@ -319,9 +327,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 7. Desktop-Only Premium Effects: Cursor Spotlight, 3D Tilt & Magnetic Buttons
-  if (isFinePointer && !prefersReduced) {
-    // 7a. Smooth lagging cursor glow spotlight
+  // 7. Interactive 3D Tilt + Ambient Glow Spotlight (Desktop mouse AND Mobile touch!)
+  if (!prefersReduced) {
+    // 7a. Ambient spotlight (follows mouse on desktop; gently orbits on touch mobile)
     const glow = document.createElement('div');
     glow.id = 'cursor-glow';
     glow.setAttribute('aria-hidden', 'true');
@@ -333,23 +341,33 @@ document.addEventListener('DOMContentLoaded', function () {
     let glowY = mouseY;
     let glowActive = false;
 
-    document.addEventListener(
-      'mousemove',
-      function (e) {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (!glowActive) {
-          glowActive = true;
-          glow.style.opacity = '1';
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener('mouseleave', function () {
-      glowActive = false;
-      glow.style.opacity = '0';
-    });
+    if (isFinePointer) {
+      document.addEventListener(
+        'mousemove',
+        function (e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!glowActive) {
+            glowActive = true;
+            glow.style.opacity = '1';
+          }
+        },
+        { passive: true }
+      );
+      document.addEventListener('mouseleave', function () {
+        glowActive = false;
+        glow.style.opacity = '0';
+      });
+    } else {
+      // Soft ambient spotlight drift on mobile phones
+      glow.style.opacity = '0.85';
+      let t = 0;
+      setInterval(function () {
+        t += 0.04;
+        mouseX = window.innerWidth * (0.5 + Math.sin(t) * 0.32);
+        mouseY = window.innerHeight * (0.45 + Math.cos(t * 0.8) * 0.25);
+      }, 40);
+    }
 
     function animateGlow() {
       glowX += (mouseX - glowX) * 0.1;
@@ -359,19 +377,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     requestAnimationFrame(animateGlow);
 
-    // 7b. 3D Pointer Tilt + Specular Glare
+    // 7b. 3D Pointer Tilt + Specular Glare (Mouse hover + Mobile touch drag!)
     document.querySelectorAll('[data-tilt]').forEach(function (card) {
       const maxTilt = parseFloat(card.getAttribute('data-tilt-max') || '10');
       const glare = document.createElement('div');
       glare.className = 'tilt-glare';
       card.appendChild(glare);
 
-      card.addEventListener('mousemove', function (e) {
+      function applyTilt(clientX, clientY) {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const px = x / rect.width;
-        const py = y / rect.height;
+        const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
         const rotateY = (px - 0.5) * (maxTilt * 2);
         const rotateX = (0.5 - py) * (maxTilt * 2);
 
@@ -382,30 +398,60 @@ document.addEventListener('DOMContentLoaded', function () {
           rotateY.toFixed(2) +
           'deg) translateZ(8px)';
 
+        glare.style.opacity = '1';
         glare.style.background =
           'radial-gradient(circle at ' +
           (px * 100).toFixed(1) +
           '% ' +
           (py * 100).toFixed(1) +
-          '%, rgba(34, 211, 238, 0.2), transparent 55%)';
-      });
+          '%, rgba(34, 211, 238, 0.22), transparent 55%)';
+      }
 
-      card.addEventListener('mouseleave', function () {
+      function resetTilt() {
         card.style.transform = '';
+        glare.style.opacity = '0';
+      }
+
+      card.addEventListener('mousemove', function (e) {
+        applyTilt(e.clientX, e.clientY);
       });
+      card.addEventListener('mouseleave', resetTilt);
+
+      card.addEventListener(
+        'touchstart',
+        function (e) {
+          if (e.touches && e.touches[0]) {
+            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+      card.addEventListener(
+        'touchmove',
+        function (e) {
+          if (e.touches && e.touches[0]) {
+            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+      card.addEventListener('touchend', resetTilt, { passive: true });
+      card.addEventListener('touchcancel', resetTilt, { passive: true });
     });
 
-    // 7c. Magnetic pull effect on primary buttons & social chips
-    document.querySelectorAll('.btn-3d-primary, .social-chip').forEach(function (btn) {
-      btn.addEventListener('mousemove', function (e) {
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+    // 7c. Magnetic pull effect on desktop primary buttons & social chips
+    if (isFinePointer) {
+      document.querySelectorAll('.btn-3d-primary, .social-chip').forEach(function (btn) {
+        btn.addEventListener('mousemove', function (e) {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+          btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        });
+        btn.addEventListener('mouseleave', function () {
+          btn.style.transform = '';
+        });
       });
-      btn.addEventListener('mouseleave', function () {
-        btn.style.transform = '';
-      });
-    });
+    }
   }
 });
